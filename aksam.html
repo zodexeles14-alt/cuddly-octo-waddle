@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Profile - SimplyZodexele</title>
+    <!-- FontAwesome to pull icons matching your board layouts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="board.css">
+    <style>
+        /* Embedded component specific overrides (Can also be appended to board.css) */
+        .member-container {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+        .profile-left-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .profile-right-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .meta-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0 0 0;
+            text-align: left;
+            width: 100%;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+        .meta-info-list li {
+            margin-bottom: 0.8rem;
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+        .meta-info-list li i {
+            margin-right: 10px;
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+        }
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .skill-badge {
+            background: var(--time-bg);
+            color: var(--text-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+        }
+        .performance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .action-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            justify-content: flex-end;
+            width: 100%;
+        }
+        .btn-action {
+            background: var(--primary);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .btn-action:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        .btn-action.secondary {
+            background: var(--time-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+        .btn-action.secondary:hover {
+            background: var(--progress-bar-bg);
+        }
+        @media (max-width: 992px) {
+            .member-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Mobile Overlay Window -->
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+         
+        <!-- Header Row Layout Component -->
+        <header class="header">
+            <div class="header-left">
+                <button class="mobile-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search parameters...">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <!-- Theme Toggle Button configured directly for board.js -->
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="notification">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-profile">
+                    <img src="1.jpeg" alt="User Avatar Profile">
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar Navigation Layout Component -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <h2>SimplyZodexele</h2>
+            </div>
+            <div class="nav-title">Main Menu</div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard </span>
+                </a>
+                <a href="projects.html" class="nav-item active">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="calendar.html" class="nav-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Calendar</span>
+                </a>
+                <a href="partners.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Partners</span>
+                </a>
+                   <a href="#" class="nav-item ">
+            <i class="fas fa-chart-pie"></i>
+            <span>Reports</span>
+          </a>
+          <a href="#" class="nav-item ">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+          </a>
+            </div>
+             <div class="nav-title">Team members</div>
+         <div class="nav-links">
+
+         <div class="team-member">
+            <img src="main.jpeg" alt="a" class="member-avatar">
+            <span><a class="tt" href="zodexele.html"> Zodexele</a></span>
+          </div>
+
+          <div class="team-member">
+            <img src="1.jpeg" alt="a" class="member-avatar">
+            <span><a class="tt" href="aksam.html"> Aksam</a></span>
+          </div>
+          <div class="team-member">
+            <img src="2.jpeg" alt="a" class="member-avatar">
+            <span>Yeye wonder</span>
+          </div>
+
+          <div class="team-member">
+            <img src="3.jpeg" alt="a" class="member-avatar">
+            <span>Ramon & Sir Keem</span>
+          </div>
+
+          <div class="team-member">
+            <img src="4.jpeg" alt="a" class="member-avatar">
+            <span>Sparkellz</span>
+          </div>
+         </div>
+        </aside>
+
+        <!-- Profile Injection Content Space -->
+        <main class="content member-container">
+            <!-- Left Side Data Grid Area -->
+            <div class="profile-left-sidebar">
+                <div class="profile-card card" style="height: auto; padding: 2rem;">
+                    <img src="1.jpeg" alt="Aksam Profile picture" class="profile-image">
+                    <div class="profile-info" style="margin-bottom: 0;">
+                        <h2>Aksam</h2>
+                        <p class="project-category design" style="display: inline-block; margin-top: 0.25rem;">Senior Developer</p>
+                        
+                        <ul class="meta-info-list">
+                            <li><i class="fas fa-envelope"></i> Aksam@simplyzodexele.com</li>
+                            <li><i class="fas fa-phone"></i> +256 700 000000</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card" style="padding: 1.5rem;">
+                    <div class="section-title" style="margin-bottom: 0.5rem;">
+                        <h2 style="font-size: 1.2rem;">Core Stack</h2>
+                    </div>
+                    <div class="skills-container">
+                        <span class="skill-badge">Java</span>
+                        <span class="skill-badge">Python</span>
+                        <span class="skill-badge">CSS Grid</span>
+                        <span class="skill-badge">Flexbox</span>
+                        <span class="skill-badge">UI/UX Design</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Detailed Work Area Matrix -->
+            <div class="profile-right-main">
+                <div class="action-bar">
+                    <a href="#" class="btn-action secondary"><i class="fas fa-chevron-left"></i> Main Panel</a>
+                    <a href="#" class="btn-action"><i class="fas fa-plus"></i> Assign New Project</a>
+                </div>
+
+                <div class="card performance-card" style="padding: 2rem;">
+                    <div class="performance-header">
+                        <div class="section-title" style="margin-bottom: 0;">
+                            <h2 style="font-size: 1.3rem;">Workload Benchmark</h2>
+                        </div>
+                        <span class="project-category marketing">89% Efficiency</span>
+                    </div>
+                    <div class="project-progress" style="margin-bottom: 0;">
+                        <div class="progress-info">
+                            <span>Sprint Completion Rate</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <!-- Syncs with your dynamic loading color gradients -->
+                            <div class="progress-fill" style="width: 75%; background: linear-gradient(to right, var(--primary), var(--acent));"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="project-section">
+                    <div class="section-title">
+                        <h2>Assigned Operations</h2>
+                    </div>
+                    <div class="projects-grid">
+                        <div class="card project-card project-1">
+                            <div class="project-header">
+                                <div class="project-title">
+                                    <h3><span class="priority-indicator priority-high"></span>Web designing</h3>
+                                    <span class="project-category design">E-Market</span>
+                                </div>
+                                <div class="project-time"><i class="fas fa-clock"></i> 3 Weeks</div>
+                            </div>
+                            <div class="project-progress">
+                                <div class="progress-info">
+                                    <span>Task Progress</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Main Workspace Footer Line -->
+        <footer class="footer">
+            <p>&copy; 2026 CodeWithZodexele. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+<!-- Executing your global event loop matrix controller directly -->
+<script src="board.js"></script>
+</html>
